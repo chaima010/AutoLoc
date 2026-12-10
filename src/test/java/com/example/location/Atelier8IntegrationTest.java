@@ -80,7 +80,7 @@ class Atelier8IntegrationTest {
                                   "modele": "Clio",
                                   "categorie": "CITADINE",
                                   "tarifJournalier": 90.00,
-                                  "statut": "DISPONIBLE"
+                                  "agenceId": 1
                                 }
                                 """))
                 .andExpect(status().isCreated());
@@ -162,7 +162,7 @@ class Atelier8IntegrationTest {
         System.out.println("=== SQL SCENARIO 4 : AFFECTATION EQUIPEMENT ===");
         mockMvc.perform(post("/vehicules/1/equipements/1"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.equipements[0].libelle").value("GPS"));
+                .andExpect(jsonPath("$.equipements[0]").value("GPS"));
 
         System.out.println("=== SQL SCENARIO 4 : DESAFFECTATION EQUIPEMENT ===");
         mockMvc.perform(delete("/vehicules/1/equipements/1"))
