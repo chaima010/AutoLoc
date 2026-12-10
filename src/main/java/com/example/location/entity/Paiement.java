@@ -23,9 +23,9 @@ public class Paiement {
     @Enumerated(EnumType.STRING)
     private ModePaiement modePaiement;
 
-    // Chaque paiement est associé à un contrat unique
-    @OneToOne
-    @JoinColumn(name = "id_contrat", unique = true)
+    // Plusieurs paiements peuvent être associés à un contrat
+    @ManyToOne
+    @JoinColumn(name = "id_contrat")
     @JsonBackReference("contrat-paiement")
     private Contrat contrat;
 }

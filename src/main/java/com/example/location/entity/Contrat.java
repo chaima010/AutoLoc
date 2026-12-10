@@ -1,11 +1,14 @@
 package com.example.location.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Getter
 @Setter
@@ -23,10 +26,21 @@ public class Contrat {
     // Chaque contrat concerne une réservation unique
     @OneToOne
     @JoinColumn(name = "id_reservation", unique = true)
+    @JsonIgnoreProperties("contrat")
     private Reservation reservation;
 
-    // Côté inverse de la relation avec Paiement
-    @OneToOne(mappedBy = "contrat", cascade = CascadeType.ALL, orphanRemoval = true)
+    // Composition : un contrat possède plusieurs paiements
+    @OneToMany(mappedBy = "contrat", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonManagedReference("contrat-paiement")
-    private Paiement paiement;
+    private List<Paiement> paiements = new ArrayList<>();
+
+    public void addPaiement(Paiement paiement) {
+        paiements.add(paiement);
+        paiement.setContrat(this);
+    }
+
+    public void removePaiement(Paiement paiement) {
+        paiements.remove(paiement);
+        paiement.setContrat(null);
+    }
 }

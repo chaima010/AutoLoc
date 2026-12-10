@@ -1,6 +1,8 @@
 package com.example.location.web.controller;
 
+import com.example.location.entity.Contrat;
 import com.example.location.entity.Reservation;
+import com.example.location.service.IContratService;
 import com.example.location.service.IReservationService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -20,6 +22,7 @@ import java.util.List;
 public class ReservationController {
 
     private final IReservationService reservationService;
+    private final IContratService contratService;
 
     @GetMapping
     @Operation(summary = "Lister toutes les réservations")
@@ -70,5 +73,20 @@ public class ReservationController {
     })
     public void deleteById(@Parameter(description = "Identifiant de la réservation") @PathVariable Long id) {
         reservationService.deleteById(id);
+    }
+
+    @PostMapping("/{id}/contrat")
+    @ResponseStatus(HttpStatus.CREATED)
+    @Operation(summary = "Établir le contrat d'une réservation (avec paiements éventuels)")
+    @ApiResponses({
+            @ApiResponse(responseCode = "201", description = "Contrat créé et associé à la réservation"),
+            @ApiResponse(responseCode = "400", description = "Données invalides pour le contrat ou ses paiements"),
+            @ApiResponse(responseCode = "404", description = "Réservation introuvable"),
+            @ApiResponse(responseCode = "409", description = "Cette réservation possède déjà un contrat")
+    })
+    public Contrat creerContrat(
+            @Parameter(description = "Identifiant de la réservation") @PathVariable Long id,
+            @RequestBody Contrat contrat) {
+        return contratService.creerContrat(id, contrat);
     }
 }

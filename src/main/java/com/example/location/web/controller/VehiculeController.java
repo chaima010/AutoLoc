@@ -71,4 +71,30 @@ public class VehiculeController {
     public void deleteById(@Parameter(description = "Identifiant du véhicule") @PathVariable Long id) {
         vehiculeService.deleteById(id);
     }
+
+    @PostMapping("/{id}/equipements/{equipementId}")
+    @Operation(summary = "Affecter un équipement à un véhicule")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Équipement affecté au véhicule avec succès"),
+            @ApiResponse(responseCode = "404", description = "Véhicule ou équipement introuvable"),
+            @ApiResponse(responseCode = "409", description = "Équipement déjà affecté à ce véhicule")
+    })
+    public Vehicule affecterEquipement(
+            @Parameter(description = "Identifiant du véhicule") @PathVariable Long id,
+            @Parameter(description = "Identifiant de l'équipement") @PathVariable Long equipementId) {
+        return vehiculeService.affecterEquipement(id, equipementId);
+    }
+
+    @DeleteMapping("/{id}/equipements/{equipementId}")
+    @Operation(summary = "Retirer un équipement d'un véhicule")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Équipement retiré du véhicule avec succès"),
+            @ApiResponse(responseCode = "404", description = "Véhicule ou équipement introuvable"),
+            @ApiResponse(responseCode = "409", description = "Équipement non affecté à ce véhicule")
+    })
+    public Vehicule desaffecterEquipement(
+            @Parameter(description = "Identifiant du véhicule") @PathVariable Long id,
+            @Parameter(description = "Identifiant de l'équipement") @PathVariable Long equipementId) {
+        return vehiculeService.desaffecterEquipement(id, equipementId);
+    }
 }

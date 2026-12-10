@@ -1,5 +1,6 @@
 package com.example.location.web.controller;
 
+import com.example.location.exception.ConflictException;
 import com.example.location.exception.ResourceNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -29,5 +30,14 @@ public class GlobalExceptionHandler {
         body.put("message", ex.getMessage());
         body.put("horodatage", LocalDateTime.now());
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body);
+    }
+
+    @ExceptionHandler(ConflictException.class)
+    public ResponseEntity<Map<String, Object>> handleConflict(ConflictException ex) {
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("statut", HttpStatus.CONFLICT.value());
+        body.put("message", ex.getMessage());
+        body.put("horodatage", LocalDateTime.now());
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(body);
     }
 }

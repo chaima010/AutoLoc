@@ -1,6 +1,7 @@
 package com.example.location.web.controller;
 
 import com.example.location.entity.Contrat;
+import com.example.location.entity.Paiement;
 import com.example.location.service.IContratService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -70,5 +71,33 @@ public class ContratController {
     })
     public void deleteById(@Parameter(description = "Identifiant du contrat") @PathVariable Long id) {
         contratService.deleteById(id);
+    }
+
+    @PostMapping("/{id}/paiements")
+    @ResponseStatus(HttpStatus.CREATED)
+    @Operation(summary = "Ajouter un paiement à un contrat")
+    @ApiResponses({
+            @ApiResponse(responseCode = "201", description = "Paiement ajouté au contrat avec succès"),
+            @ApiResponse(responseCode = "400", description = "Données de paiement invalides"),
+            @ApiResponse(responseCode = "404", description = "Contrat introuvable")
+    })
+    public Contrat ajouterPaiement(
+            @Parameter(description = "Identifiant du contrat") @PathVariable Long id,
+            @RequestBody Paiement paiement) {
+        return contratService.ajouterPaiement(id, paiement);
+    }
+
+    @DeleteMapping("/{id}/paiements/{paiementId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Operation(summary = "Retirer (supprimer) un paiement d'un contrat")
+    @ApiResponses({
+            @ApiResponse(responseCode = "204", description = "Paiement retiré et supprimé avec succès"),
+            @ApiResponse(responseCode = "404", description = "Contrat ou paiement introuvable"),
+            @ApiResponse(responseCode = "409", description = "Le paiement n'appartient pas à ce contrat")
+    })
+    public void retirerPaiement(
+            @Parameter(description = "Identifiant du contrat") @PathVariable Long id,
+            @Parameter(description = "Identifiant du paiement") @PathVariable Long paiementId) {
+        contratService.retirerPaiement(id, paiementId);
     }
 }
